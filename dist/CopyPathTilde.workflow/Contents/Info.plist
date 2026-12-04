@@ -12,7 +12,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>パスをコピー（~ 形式）</string>
+				<string>Copy Path (~)</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>runWorkflowAsService</string>

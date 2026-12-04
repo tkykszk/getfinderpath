@@ -2,10 +2,13 @@
 
 Finder でファイルやフォルダを右クリックすると、メニューの一番下（iTerm2 などのサービスが並ぶ欄）に出ます。選ぶとパスをクリップボードへコピーします。
 
-| メニュー | コピーされる文字 |
+| メニュー（英語 / 日本語） | コピーされる文字 |
 |---|---|
-| パスをコピー | `/Users/you/Documents/a.txt` |
-| パスをコピー（~ 形式） | `~/Documents/a.txt` |
+| Copy Path / パスをコピー | `/Users/you/Documents/a.txt` |
+| Copy Path (~) / パスをコピー（~ 形式） | `~/Documents/a.txt` |
+
+メニューの名前は Mac の言語設定に合わせて切り替わります（英語・日本語）。
+言語を足すときは `src/build.py` の `ACTIONS` に 1 項目足して `python src/build.py`。
 
 複数選択したときは 1 行に 1 つ（改行区切り）。
 

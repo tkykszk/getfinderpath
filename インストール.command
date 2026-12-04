@@ -21,4 +21,10 @@ done
 /System/Library/CoreServices/pbs -flush 2>/dev/null
 /System/Library/CoreServices/pbs -update 2>/dev/null
 killall Finder 2>/dev/null
-[[ -n $GFP_NO_DIALOG ]] || osascript -e 'display dialog "インストールしました。\n\nFinder でファイルを右クリック → メニュー下部の「パスをコピー」" buttons {"OK"} default button 1 with title "パスをコピー"' >/dev/null
+# 完了の画面は、Mac の第一言語が日本語なら日本語、それ以外は英語で出す
+if defaults read -g AppleLanguages | sed -n 2p | grep -q '"ja'; then
+  msg='インストールしました。\n\nFinder でファイルを右クリック → メニュー下部の「パスをコピー」'
+else
+  msg='Installed.\n\nRight-click a file in Finder → “Copy Path” at the bottom of the menu.'
+fi
+[[ -n $GFP_NO_DIALOG ]] || osascript -e "display dialog \"$msg\" buttons {\"OK\"} default button 1 with title \"getfinderpath\"" >/dev/null

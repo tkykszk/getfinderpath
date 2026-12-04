@@ -12,12 +12,20 @@ ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 SCRIPT = (ROOT / "src" / "copy_path.sh").read_text(encoding="utf-8")
 
-# (ファイル名, メニューに出る名前, モード)
+# (ファイル名, モード, {言語: メニューに出る名前})
 # ファイル名は ASCII にする。zip や Homebrew を通すと日本語名は Unicode の正規化が変わり、名前が一致しなくなるため。
+# "en" の名前が Info.plist の既定名になり、ほかの言語は ServicesMenu.strings で置き換える。
+# 言語を足すときは、ここに 1 項目足すだけでよい。
 ACTIONS = [
-    ("CopyPath", "パスをコピー", "full"),
-    ("CopyPathTilde", "パスをコピー（~ 形式）", "tilde"),
+    ("CopyPath", "full", {"en": "Copy Path", "ja": "パスをコピー"}),
+    ("CopyPathTilde", "tilde", {"en": "Copy Path (~)", "ja": "パスをコピー（~ 形式）"}),
 ]
+
+
+def strings_file(key: str, value: str) -> str:
+    esc = lambda t: t.replace("\\", "\\\\").replace('"', '\\"')  # noqa: E731
+    return f'"{esc(key)}" = "{esc(value)}";\n'
+
 
 
 def info_plist(menu_title: str) -> dict:
@@ -113,11 +121,15 @@ def document_wflow(mode: str) -> dict:
 def main() -> None:
     if DIST.exists():
         shutil.rmtree(DIST)
-    for filename, title, mode in ACTIONS:
+    for filename, mode, titles in ACTIONS:
         contents = DIST / f"{filename}.workflow" / "Contents"
         contents.mkdir(parents=True)
         with open(contents / "Info.plist", "wb") as fp:
-            plistlib.dump(info_plist(title), fp)
+            plistlib.dump(info_plist(titles["en"]), fp)
+        for lang, title in titles.items():
+            lproj = contents / "Resources" / f"{lang}.lproj"
+            lproj.mkdir(parents=True)
+            (lproj / "ServicesMenu.strings").write_text(strings_file(titles["en"], title), encoding="utf-8")
         with open(contents / "document.wflow", "wb") as fp:
             plistlib.dump(document_wflow(mode), fp)
         print("built:", contents.parent.relative_to(ROOT))
