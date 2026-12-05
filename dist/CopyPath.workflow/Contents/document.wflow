@@ -107,7 +107,7 @@ printf '%s' "${out%$'\n'}" | /usr/bin/pbcopy
 				<key>Class Name</key>
 				<string>RunShellScriptAction</string>
 				<key>InputUUID</key>
-				<string>B300FFF0-80DF-4833-9F7E-D72BA06F0D72</string>
+				<string>40017BF3-DBEC-5D6F-9AB1-EB1154BA42B3</string>
 				<key>Keywords</key>
 				<array>
 					<string>Shell</string>
@@ -117,9 +117,9 @@ printf '%s' "${out%$'\n'}" | /usr/bin/pbcopy
 					<string>Unix</string>
 				</array>
 				<key>OutputUUID</key>
-				<string>04167C30-0632-4CCD-B31F-B7C5F365F767</string>
+				<string>0C0AF253-8323-5FDD-B5A0-2847F6AFB83F</string>
 				<key>UUID</key>
-				<string>9BC028CF-02E2-42EF-AB76-67A1F200379B</string>
+				<string>F5F28367-9DEA-5D0B-98C8-1AD86A49B062</string>
 				<key>UnlocalizedApplications</key>
 				<array>
 					<string>Automator</string>

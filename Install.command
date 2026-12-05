@@ -1,5 +1,5 @@
 #!/bin/zsh
-# ダブルクリックで Finder の右クリックメニューに「パスをコピー」を追加する。
+# Double-click to add "Copy Path" to the Finder context menu. / ダブルクリックで右クリックメニューに「パスをコピー」を追加する。
 cd "${0:A:h}" || exit 1
 DEST="$HOME/Library/Services"
 mkdir -p "$DEST"
@@ -15,7 +15,7 @@ for wf in dist/*.workflow; do
   # 右クリックメニューとサービスメニューに出す設定をオンにする
   defaults write pbs NSServicesStatus -dict-add "\"(null) - $title - runWorkflowAsService\"" \
     '{ presentation_modes = { ContextMenu = 1; FinderPreview = 1; ServicesMenu = 1; TouchBar = 1; }; }'
-  echo "インストール: $title"
+  echo "Installed: $title"
 done
 # サービスの一覧を作り直し、Finder を開き直してメニューに反映する
 /System/Library/CoreServices/pbs -flush 2>/dev/null

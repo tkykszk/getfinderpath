@@ -1,7 +1,7 @@
 """Finder のクイックアクション（.workflow）を dist/ に生成する。
 
 使い方: python src/build.py
-生成物は利用者の Mac では Python なしで install.command からコピーするだけで使える。
+生成物は利用者の Mac では Python なしで Install.command や Homebrew からコピーするだけで使える。
 """
 import plistlib
 import shutil
@@ -47,6 +47,8 @@ def info_plist(menu_title: str) -> dict:
 
 
 def document_wflow(mode: str) -> dict:
+    # UUID は名前から決める。毎回ランダムにすると、中身が同じでもビルドのたびに差分が出る。
+    uid = lambda role: str(uuid.uuid5(uuid.NAMESPACE_URL, f"getfinderpath/{mode}/{role}")).upper()  # noqa: E731
     command = f"export GFP_MODE={mode}\n" + SCRIPT
     arg = lambda i, name, default: {  # noqa: E731
         "default value": default,
@@ -76,10 +78,10 @@ def document_wflow(mode: str) -> dict:
         "CanShowWhenRun": True,
         "Category": ["AMCategoryUtilities"],
         "Class Name": "RunShellScriptAction",
-        "InputUUID": str(uuid.uuid4()).upper(),
+        "InputUUID": uid("input"),
         "Keywords": ["Shell", "Script", "Command", "Run", "Unix"],
-        "OutputUUID": str(uuid.uuid4()).upper(),
-        "UUID": str(uuid.uuid4()).upper(),
+        "OutputUUID": uid("output"),
+        "UUID": uid("action"),
         "UnlocalizedApplications": ["Automator"],
         "arguments": {
             "0": arg(0, "inputMethod", 0),
