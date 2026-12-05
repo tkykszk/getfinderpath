@@ -47,9 +47,23 @@ if [[ -n "$DRY_RUN" ]]; then
   exit 0
 fi
 
-git -C "$ROOT" tag "v$VERSION"
+# Reuse an existing tag only if it points at HEAD; otherwise create it.
+if git -C "$ROOT" rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+  if [[ "$(git -C "$ROOT" rev-parse "v$VERSION^{commit}")" != "$(git -C "$ROOT" rev-parse HEAD)" ]]; then
+    echo "error: tag v$VERSION exists but does not point at HEAD" >&2
+    exit 1
+  fi
+  echo "using existing tag v$VERSION"
+else
+  git -C "$ROOT" tag -a "v$VERSION" -m "v$VERSION"
+fi
 git -C "$ROOT" push origin "v$VERSION"
-gh release create "v$VERSION" "$CASK_ZIP" "$MANUAL_ZIP" -R "$REPO" --title "v$VERSION" \
+
+# Versions with a suffix (1.0.0-alpha, 1.2.0-rc.1) are marked as pre-releases on GitHub.
+PRERELEASE=()
+[[ "$VERSION" == *-* ]] && PRERELEASE=(--prerelease)
+
+gh release create "v$VERSION" "$CASK_ZIP" "$MANUAL_ZIP" -R "$REPO" --title "v$VERSION" "${PRERELEASE[@]}" \
   --notes "Install: \`brew install --cask tkykszk/tap/getfinderpath\` (or download getfinderpath-manual-$VERSION.zip and double-click Install.command)"
 
 TAP="$OUT/homebrew-tap"
