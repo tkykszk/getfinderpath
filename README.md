@@ -49,6 +49,9 @@ Finder でファイルやフォルダを右クリックし、メニューの下�
 
 ## Troubleshooting / メニューに出ないとき
 
+Right after installing or upgrading, macOS needs a few seconds (about 15) to register the menu items. If nothing is copied, wait a moment and try again.
+インストールや更新の直後は、macOS がメニューを登録するまで数秒（15 秒ほど）かかります。何もコピーされないときは、少し待ってからもう一度試してください。
+
 Open **System Settings → Keyboard → Keyboard Shortcuts → Services** and turn on both items.
 「システム設定 → キーボード → キーボードショートカット → サービス」で、2 つにチェックを入れてください。
 
