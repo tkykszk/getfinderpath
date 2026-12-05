@@ -8,6 +8,8 @@ Finder の右クリックメニューから、ファイルやフォルダのパ�
 | Copy Path / パスをコピー | `/Users/you/Documents/a.txt` |
 | Copy Path (~) / パスをコピー（~ 形式） | `~/Documents/a.txt` |
 
+![Finder context menu with Copy Path and Copy Path (~)](docs/images/finder-menu.png)
+
 - Multiple items are copied one per line. / 複数選択すると、1 行に 1 つずつコピーします。
 - Menu names follow the system language (English, Japanese). / メニューの名前は Mac の言語設定に合わせて切り替わります（英語・日本語）。
 - No extra permissions (Accessibility, Full Disk Access) are needed. / アクセシビリティやフルディスクアクセスの許可は要りません。
@@ -40,7 +42,10 @@ To uninstall, double-click `Uninstall.command`. / アンインストールは `U
 ## Usage / 使い方
 
 Right-click files or folders in Finder and choose **Copy Path** or **Copy Path (~)** near the bottom of the menu.
+If many services are installed, macOS groups them under **Services ▸** (as in the screenshot above).
+
 Finder でファイルやフォルダを右クリックし、メニューの下のほうにある「パスをコピー」または「パスをコピー（~ 形式）」を選びます。
+サービスが多い Mac では、macOS がまとめて「サービス ▸」の中に表示します（上の画像の例）。
 
 ## Troubleshooting / メニューに出ないとき
 
